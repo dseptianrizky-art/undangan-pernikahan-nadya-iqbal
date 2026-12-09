@@ -1,5 +1,6 @@
 <!DOCTYPE html>
-<html lang="id" class="scroll-smooth" title="Undangan Pernikahan Privat — Nadya &amp; Iqbal"><head>
+<html lang="id" class="scroll-smooth" title="Undangan Pernikahan Privat — Nadya &amp; Iqbal">
+<head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Undangan Pernikahan Privat — Nadya &amp; Iqbal</title>
@@ -17,6 +18,81 @@
 
   <!-- Tone.js untuk Melodi Musik Latar Lembut (Tanpa URL Eksternal) -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
+
+  <!-- Penangan Foto Editorial Sinkron (Mencegah ReferenceError saat <img> dimuat) -->
+  <script>
+    window.buildCouplePhotoCandidates = function (index) {
+      var num = index + 1;
+      var baseNames = ["foto-" + num + ".jpg", "foto-" + num + ".JPG", "foto-" + num + ".jpeg", "foto-" + num + ".png"];
+      var candidates = [];
+
+      var pathname = window.location.pathname || "/";
+      var dirPath = pathname.endsWith("/")
+        ? pathname
+        : pathname.indexOf(".") !== -1
+        ? pathname.substring(0, pathname.lastIndexOf("/") + 1)
+        : pathname + "/";
+
+      baseNames.forEach(function (name) {
+        candidates.push(dirPath + name);
+        candidates.push("./" + name);
+      });
+
+      var host = window.location.hostname || "";
+      if (host.endsWith(".github.io")) {
+        var ghUser = host.replace(".github.io", "");
+        var segments = pathname.split("/").filter(Boolean);
+        var repoName = segments.length > 0 && segments[0].indexOf(".") === -1 ? segments[0] : ghUser + ".github.io";
+        candidates.push("https://raw.githubusercontent.com/" + ghUser + "/" + repoName + "/main/foto-" + num + ".jpg");
+        candidates.push("https://raw.githubusercontent.com/" + ghUser + "/" + repoName + "/master/foto-" + num + ".jpg");
+      }
+
+      return Array.from(new Set(candidates));
+    };
+
+    window.loadResilientCoupleImage = function (index, onSuccess, onAllFailed) {
+      var candidates = window.buildCouplePhotoCandidates(index);
+      var attempt = 0;
+
+      function tryNext() {
+        if (attempt >= candidates.length) {
+          if (typeof onAllFailed === "function") onAllFailed();
+          return;
+        }
+        var url = candidates[attempt++];
+        var probe = new Image();
+        probe.crossOrigin = "anonymous";
+        probe.onload = function () {
+          if (probe.naturalWidth > 0) {
+            onSuccess(probe, url);
+          } else {
+            tryNext();
+          }
+        };
+        probe.onerror = function () {
+          tryNext();
+        };
+        probe.src = url;
+      }
+
+      tryNext();
+    };
+
+    window.handleEditorialPhotoError = function (imgEl, index) {
+      if (!imgEl || imgEl.dataset.retrying === "1") return;
+      imgEl.dataset.retrying = "1";
+      window.loadResilientCoupleImage(
+        index,
+        function (_loadedImg, resolvedUrl) {
+          imgEl.src = resolvedUrl;
+        },
+        function () {
+          var labels = ["Foto+1+(Peek-a-Boo)", "Foto+2+(Arch+Frame)", "Foto+3+(Editorial+Card)"];
+          imgEl.src = "https://placehold.co/600x800/1e6fb8/FAF7F2?text=" + (labels[index] || "Foto");
+        }
+      );
+    };
+  </script>
 
   <!-- Konfigurasi Kustom Tailwind CSS untuk Tema White, Cream & Gold -->
   <script>
@@ -274,7 +350,7 @@
       }
     }
   </style>
-<style>*, ::before, ::after{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/* ! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com */*,::after,::before{box-sizing:border-box;border-width:0;border-style:solid;border-color:#e5e7eb}::after,::before{--tw-content:''}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;tab-size:4;font-family:"Plus Jakarta Sans", system-ui, sans-serif;font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0;padding:0}legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.pointer-events-none{pointer-events:none}.pointer-events-auto{pointer-events:auto}.fixed{position:fixed}.absolute{position:absolute}.relative{position:relative}.inset-0{inset:0px}.inset-x-0{left:0px;right:0px}.-bottom-4{bottom:-1rem}.-left-4{left:-1rem}.-right-2{right:-0.5rem}.-right-3{right:-0.75rem}.-right-4{right:-1rem}.-top-2\.5{top:-0.625rem}.-top-3{top:-0.75rem}.-top-4{top:-1rem}.bottom-0{bottom:0px}.bottom-2\.5{bottom:0.625rem}.bottom-3{bottom:0.75rem}.bottom-4{bottom:1rem}.left-0{left:0px}.left-1\/2{left:50%}.left-4{left:1rem}.right-0{right:0px}.right-2\.5{right:0.625rem}.right-3{right:0.75rem}.right-4{right:1rem}.top-0{top:0px}.top-10{top:2.5rem}.top-4{top:1rem}.top-8{top:2rem}.z-0{z-index:0}.z-10{z-index:10}.z-30{z-index:30}.z-40{z-index:40}.z-50{z-index:50}.mx-auto{margin-left:auto;margin-right:auto}.mb-1{margin-bottom:0.25rem}.mb-1\.5{margin-bottom:0.375rem}.mb-10{margin-bottom:2.5rem}.mb-12{margin-bottom:3rem}.mb-2{margin-bottom:0.5rem}.mb-3{margin-bottom:0.75rem}.mb-4{margin-bottom:1rem}.mb-5{margin-bottom:1.25rem}.mb-6{margin-bottom:1.5rem}.mb-7{margin-bottom:1.75rem}.mb-8{margin-bottom:2rem}.mt-0\.5{margin-top:0.125rem}.mt-1{margin-top:0.25rem}.mt-1\.5{margin-top:0.375rem}.mt-3{margin-top:0.75rem}.mt-5{margin-top:1.25rem}.mt-6{margin-top:1.5rem}.block{display:block}.inline-block{display:inline-block}.flex{display:flex}.inline-flex{display:inline-flex}.grid{display:grid}.hidden{display:none}.aspect-\[3\/4\]{aspect-ratio:3/4}.h-10{height:2.5rem}.h-11{height:2.75rem}.h-12{height:3rem}.h-2{height:0.5rem}.h-20{height:5rem}.h-28{height:7rem}.h-3\.5{height:0.875rem}.h-4{height:1rem}.h-48{height:12rem}.h-5{height:1.25rem}.h-56{height:14rem}.h-6{height:1.5rem}.h-72{height:18rem}.h-9{height:2.25rem}.h-\[290px\]{height:290px}.h-\[300px\]{height:300px}.h-\[330px\]{height:330px}.h-\[340px\]{height:340px}.h-\[410px\]{height:410px}.h-\[460px\]{height:460px}.h-fit{height:-moz-fit-content;height:fit-content}.h-full{height:100%}.h-px{height:1px}.max-h-\[420px\]{max-height:420px}.max-h-\[90vh\]{max-height:90vh}.min-h-screen{min-height:100vh}.w-10{width:2.5rem}.w-11{width:2.75rem}.w-12{width:3rem}.w-16{width:4rem}.w-2{width:0.5rem}.w-20{width:5rem}.w-28{width:7rem}.w-3\.5{width:0.875rem}.w-4{width:1rem}.w-48{width:12rem}.w-5{width:1.25rem}.w-56{width:14rem}.w-6{width:1.5rem}.w-8{width:2rem}.w-9{width:2.25rem}.w-\[290px\]{width:290px}.w-\[300px\]{width:300px}.w-\[330px\]{width:330px}.w-\[340px\]{width:340px}.w-\[410px\]{width:410px}.w-\[460px\]{width:460px}.w-\[92\%\]{width:92%}.w-full{width:100%}.max-w-2xl{max-width:42rem}.max-w-4xl{max-width:56rem}.max-w-5xl{max-width:64rem}.max-w-lg{max-width:32rem}.max-w-md{max-width:28rem}.max-w-sm{max-width:24rem}.max-w-xl{max-width:36rem}.flex-1{flex:1 1 0%}.-translate-x-1\/2{--tw-translate-x:-50%;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.rotate-180{--tw-rotate:180deg;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}@keyframes bounce{0%, 100%{transform:translateY(-25%);animation-timing-function:cubic-bezier(0.8,0,1,1)}50%{transform:none;animation-timing-function:cubic-bezier(0,0,0.2,1)}}.animate-bounce{animation:bounce 1s infinite}@keyframes ping{75%, 100%{transform:scale(2);opacity:0}}.animate-ping{animation:ping 1s cubic-bezier(0, 0, 0.2, 1) infinite}.cursor-pointer{cursor:pointer}.select-none{-webkit-user-select:none;user-select:none}.grid-cols-1{grid-template-columns:repeat(1, minmax(0, 1fr))}.grid-cols-2{grid-template-columns:repeat(2, minmax(0, 1fr))}.grid-cols-3{grid-template-columns:repeat(3, minmax(0, 1fr))}.grid-cols-4{grid-template-columns:repeat(4, minmax(0, 1fr))}.flex-col{flex-direction:column}.flex-wrap{flex-wrap:wrap}.items-start{align-items:flex-start}.items-end{align-items:flex-end}.items-center{align-items:center}.items-stretch{align-items:stretch}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-1{gap:0.25rem}.gap-1\.5{gap:0.375rem}.gap-2{gap:0.5rem}.gap-2\.5{gap:0.625rem}.gap-3{gap:0.75rem}.gap-4{gap:1rem}.gap-6{gap:1.5rem}.gap-8{gap:2rem}.space-y-2 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.5rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.5rem * var(--tw-space-y-reverse))}.space-y-2\.5 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.625rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.625rem * var(--tw-space-y-reverse))}.space-y-3 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.75rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.75rem * var(--tw-space-y-reverse))}.space-y-4 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1rem * var(--tw-space-y-reverse))}.space-y-5 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1.25rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1.25rem * var(--tw-space-y-reverse))}.space-y-6 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1.5rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1.5rem * var(--tw-space-y-reverse))}.overflow-hidden{overflow:hidden}.overflow-visible{overflow:visible}.overflow-y-auto{overflow-y:auto}.scroll-smooth{scroll-behavior:smooth}.rounded-2xl{border-radius:1rem}.rounded-3xl{border-radius:1.5rem}.rounded-\[2rem\]{border-radius:2rem}.rounded-full{border-radius:9999px}.rounded-lg{border-radius:0.5rem}.rounded-xl{border-radius:0.75rem}.border{border-width:1px}.border-0{border-width:0px}.border-2{border-width:2px}.border-y{border-top-width:1px;border-bottom-width:1px}.border-b{border-bottom-width:1px}.border-t{border-top-width:1px}.border-dashed{border-style:dashed}.border-cream-200{--tw-border-opacity:1;border-color:rgb(232 222 200 / var(--tw-border-opacity, 1))}.border-emerald-200{--tw-border-opacity:1;border-color:rgb(167 243 208 / var(--tw-border-opacity, 1))}.border-gold-500\/15{border-color:rgb(197 160 89 / 0.15)}.border-gold-500\/20{border-color:rgb(197 160 89 / 0.2)}.border-gold-500\/25{border-color:rgb(197 160 89 / 0.25)}.border-gold-500\/30{border-color:rgb(197 160 89 / 0.3)}.border-gold-500\/35{border-color:rgb(197 160 89 / 0.35)}.border-gold-500\/40{border-color:rgb(197 160 89 / 0.4)}.border-gold-500\/45{border-color:rgb(197 160 89 / 0.45)}.border-gold-500\/50{border-color:rgb(197 160 89 / 0.5)}.border-red-200{--tw-border-opacity:1;border-color:rgb(254 202 202 / var(--tw-border-opacity, 1))}.border-stone-200{--tw-border-opacity:1;border-color:rgb(231 229 228 / var(--tw-border-opacity, 1))}.border-white\/30{border-color:rgb(255 255 255 / 0.3)}.bg-\[\#1e6fb8\]{--tw-bg-opacity:1;background-color:rgb(30 111 184 / var(--tw-bg-opacity, 1))}.bg-cream-100{--tw-bg-opacity:1;background-color:rgb(243 236 225 / var(--tw-bg-opacity, 1))}.bg-cream-100\/70{background-color:rgb(243 236 225 / 0.7)}.bg-cream-100\/80{background-color:rgb(243 236 225 / 0.8)}.bg-cream-50{--tw-bg-opacity:1;background-color:rgb(250 247 242 / var(--tw-bg-opacity, 1))}.bg-cream-50\/50{background-color:rgb(250 247 242 / 0.5)}.bg-cream-50\/70{background-color:rgb(250 247 242 / 0.7)}.bg-cream-50\/90{background-color:rgb(250 247 242 / 0.9)}.bg-emerald-100{--tw-bg-opacity:1;background-color:rgb(209 250 229 / var(--tw-bg-opacity, 1))}.bg-emerald-50{--tw-bg-opacity:1;background-color:rgb(236 253 245 / var(--tw-bg-opacity, 1))}.bg-emerald-50\/80{background-color:rgb(236 253 245 / 0.8)}.bg-emerald-500{--tw-bg-opacity:1;background-color:rgb(16 185 129 / var(--tw-bg-opacity, 1))}.bg-espresso-900{--tw-bg-opacity:1;background-color:rgb(44 36 30 / var(--tw-bg-opacity, 1))}.bg-espresso-900\/60{background-color:rgb(44 36 30 / 0.6)}.bg-espresso-900\/70{background-color:rgb(44 36 30 / 0.7)}.bg-espresso-900\/75{background-color:rgb(44 36 30 / 0.75)}.bg-espresso-900\/85{background-color:rgb(44 36 30 / 0.85)}.bg-espresso-900\/90{background-color:rgb(44 36 30 / 0.9)}.bg-gold-300\/80{background-color:rgb(229 206 148 / 0.8)}.bg-red-50{--tw-bg-opacity:1;background-color:rgb(254 242 242 / var(--tw-bg-opacity, 1))}.bg-red-600{--tw-bg-opacity:1;background-color:rgb(220 38 38 / var(--tw-bg-opacity, 1))}.bg-stone-100{--tw-bg-opacity:1;background-color:rgb(245 245 244 / var(--tw-bg-opacity, 1))}.bg-stone-200{--tw-bg-opacity:1;background-color:rgb(231 229 228 / var(--tw-bg-opacity, 1))}.bg-white{--tw-bg-opacity:1;background-color:rgb(255 255 255 / var(--tw-bg-opacity, 1))}.bg-white\/15{background-color:rgb(255 255 255 / 0.15)}.bg-white\/5{background-color:rgb(255 255 255 / 0.05)}.bg-white\/85{background-color:rgb(255 255 255 / 0.85)}.bg-white\/90{background-color:rgb(255 255 255 / 0.9)}.bg-white\/95{background-color:rgb(255 255 255 / 0.95)}.bg-cream-50\/80{background-color:rgb(250 247 242 / 0.8)}.bg-emerald-600{--tw-bg-opacity:1;background-color:rgb(5 150 105 / var(--tw-bg-opacity, 1))}.bg-gold-300\/30{background-color:rgb(229 206 148 / 0.3)}.bg-gradient-to-b{background-image:linear-gradient(to bottom, var(--tw-gradient-stops))}.bg-gradient-to-br{background-image:linear-gradient(to bottom right, var(--tw-gradient-stops))}.bg-gradient-to-l{background-image:linear-gradient(to left, var(--tw-gradient-stops))}.bg-gradient-to-r{background-image:linear-gradient(to right, var(--tw-gradient-stops))}.from-black\/30{--tw-gradient-from:rgb(0 0 0 / 0.3) var(--tw-gradient-from-position);--tw-gradient-to:rgb(0 0 0 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.from-cream-100{--tw-gradient-from:#F3ECE1 var(--tw-gradient-from-position);--tw-gradient-to:rgb(243 236 225 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.from-transparent{--tw-gradient-from:transparent var(--tw-gradient-from-position);--tw-gradient-to:rgb(0 0 0 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.from-white{--tw-gradient-from:#fff var(--tw-gradient-from-position);--tw-gradient-to:rgb(255 255 255 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.via-black\/10{--tw-gradient-to:rgb(0 0 0 / 0)  var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), rgb(0 0 0 / 0.1) var(--tw-gradient-via-position), var(--tw-gradient-to)}.via-cream-50{--tw-gradient-to:rgb(250 247 242 / 0)  var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), #FAF7F2 var(--tw-gradient-via-position), var(--tw-gradient-to)}.to-cream-100\/70{--tw-gradient-to:rgb(243 236 225 / 0.7) var(--tw-gradient-to-position)}.to-cream-200{--tw-gradient-to:#E8DEC8 var(--tw-gradient-to-position)}.to-gold-500{--tw-gradient-to:#C5A059 var(--tw-gradient-to-position)}.to-transparent{--tw-gradient-to:transparent var(--tw-gradient-to-position)}.object-cover{object-fit:cover}.object-bottom{object-position:bottom}.object-center{object-position:center}.p-1\.5{padding:0.375rem}.p-2{padding:0.5rem}.p-3{padding:0.75rem}.p-3\.5{padding:0.875rem}.p-4{padding:1rem}.p-5{padding:1.25rem}.p-6{padding:1.5rem}.p-7{padding:1.75rem}.p-8{padding:2rem}.px-1{padding-left:0.25rem;padding-right:0.25rem}.px-2{padding-left:0.5rem;padding-right:0.5rem}.px-2\.5{padding-left:0.625rem;padding-right:0.625rem}.px-3{padding-left:0.75rem;padding-right:0.75rem}.px-3\.5{padding-left:0.875rem;padding-right:0.875rem}.px-4{padding-left:1rem;padding-right:1rem}.px-5{padding-left:1.25rem;padding-right:1.25rem}.px-6{padding-left:1.5rem;padding-right:1.5rem}.px-8{padding-left:2rem;padding-right:2rem}.py-0\.5{padding-top:0.125rem;padding-bottom:0.125rem}.py-1{padding-top:0.25rem;padding-bottom:0.25rem}.py-1\.5{padding-top:0.375rem;padding-bottom:0.375rem}.py-12{padding-top:3rem;padding-bottom:3rem}.py-14{padding-top:3.5rem;padding-bottom:3.5rem}.py-16{padding-top:4rem;padding-bottom:4rem}.py-2{padding-top:0.5rem;padding-bottom:0.5rem}.py-2\.5{padding-top:0.625rem;padding-bottom:0.625rem}.py-3{padding-top:0.75rem;padding-bottom:0.75rem}.py-3\.5{padding-top:0.875rem;padding-bottom:0.875rem}.py-4{padding-top:1rem;padding-bottom:1rem}.pb-1{padding-bottom:0.25rem}.pb-10{padding-bottom:2.5rem}.pb-2{padding-bottom:0.5rem}.pb-3{padding-bottom:0.75rem}.pr-1{padding-right:0.25rem}.pt-1{padding-top:0.25rem}.pt-2{padding-top:0.5rem}.pt-3{padding-top:0.75rem}.pt-4{padding-top:1rem}.pt-5{padding-top:1.25rem}.text-left{text-align:left}.text-center{text-align:center}.font-mono{font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace}.font-serif{font-family:"Cormorant Garamond", Georgia, serif}.text-2xl{font-size:1.5rem;line-height:2rem}.text-3xl{font-size:1.875rem;line-height:2.25rem}.text-4xl{font-size:2.25rem;line-height:2.5rem}.text-5xl{font-size:3rem;line-height:1}.text-\[10px\]{font-size:10px}.text-\[11px\]{font-size:11px}.text-\[9px\]{font-size:9px}.text-base{font-size:1rem;line-height:1.5rem}.text-lg{font-size:1.125rem;line-height:1.75rem}.text-sm{font-size:0.875rem;line-height:1.25rem}.text-xl{font-size:1.25rem;line-height:1.75rem}.text-xs{font-size:0.75rem;line-height:1rem}.font-bold{font-weight:700}.font-medium{font-weight:500}.font-normal{font-weight:400}.font-semibold{font-weight:600}.uppercase{text-transform:uppercase}.italic{font-style:italic}.leading-relaxed{line-height:1.625}.leading-tight{line-height:1.25}.tracking-\[0\.25em\]{letter-spacing:0.25em}.tracking-\[0\.28em\]{letter-spacing:0.28em}.tracking-\[0\.2em\]{letter-spacing:0.2em}.tracking-\[0\.35em\]{letter-spacing:0.35em}.tracking-\[0\.3em\]{letter-spacing:0.3em}.tracking-\[0\.4em\]{letter-spacing:0.4em}.tracking-wide{letter-spacing:0.025em}.tracking-wider{letter-spacing:0.05em}.tracking-widest{letter-spacing:0.1em}.text-cream-100{--tw-text-opacity:1;color:rgb(243 236 225 / var(--tw-text-opacity, 1))}.text-cream-200\/80{color:rgb(232 222 200 / 0.8)}.text-cream-200\/90{color:rgb(232 222 200 / 0.9)}.text-emerald-700{--tw-text-opacity:1;color:rgb(4 120 87 / var(--tw-text-opacity, 1))}.text-emerald-800{--tw-text-opacity:1;color:rgb(6 95 70 / var(--tw-text-opacity, 1))}.text-espresso-800{--tw-text-opacity:1;color:rgb(61 50 41 / var(--tw-text-opacity, 1))}.text-espresso-900{--tw-text-opacity:1;color:rgb(44 36 30 / var(--tw-text-opacity, 1))}.text-gold-300{--tw-text-opacity:1;color:rgb(229 206 148 / var(--tw-text-opacity, 1))}.text-gold-400{--tw-text-opacity:1;color:rgb(212 180 106 / var(--tw-text-opacity, 1))}.text-gold-500\/20{color:rgb(197 160 89 / 0.2)}.text-gold-500\/25{color:rgb(197 160 89 / 0.25)}.text-gold-600{--tw-text-opacity:1;color:rgb(158 123 54 / var(--tw-text-opacity, 1))}.text-gold-700{--tw-text-opacity:1;color:rgb(133 96 36 / var(--tw-text-opacity, 1))}.text-red-600{--tw-text-opacity:1;color:rgb(220 38 38 / var(--tw-text-opacity, 1))}.text-red-700{--tw-text-opacity:1;color:rgb(185 28 28 / var(--tw-text-opacity, 1))}.text-stone-500{--tw-text-opacity:1;color:rgb(120 113 108 / var(--tw-text-opacity, 1))}.text-stone-600{--tw-text-opacity:1;color:rgb(87 83 78 / var(--tw-text-opacity, 1))}.text-stone-700{--tw-text-opacity:1;color:rgb(68 64 60 / var(--tw-text-opacity, 1))}.text-white{--tw-text-opacity:1;color:rgb(255 255 255 / var(--tw-text-opacity, 1))}.text-white\/95{color:rgb(255 255 255 / 0.95)}.text-stone-400{--tw-text-opacity:1;color:rgb(168 162 158 / var(--tw-text-opacity, 1))}.antialiased{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}.placeholder-stone-400::placeholder{--tw-placeholder-opacity:1;color:rgb(168 162 158 / var(--tw-placeholder-opacity, 1))}.opacity-0{opacity:0}.opacity-\[0\.17\]{opacity:0.17}.shadow-2xl{--tw-shadow:0 25px 50px -12px rgb(0 0 0 / 0.25);--tw-shadow-colored:0 25px 50px -12px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-gold-glow{--tw-shadow:0 10px 30px -5px rgba(197, 160, 89, 0.35);--tw-shadow-colored:0 10px 30px -5px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-inner{--tw-shadow:inset 0 2px 4px 0 rgb(0 0 0 / 0.05);--tw-shadow-colored:inset 0 2px 4px 0 var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-lg{--tw-shadow:0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 10px 15px -3px var(--tw-shadow-color), 0 4px 6px -4px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-luxury{--tw-shadow:0 20px 50px -12px rgba(158, 123, 54, 0.15);--tw-shadow-colored:0 20px 50px -12px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-sm{--tw-shadow:0 1px 2px 0 rgb(0 0 0 / 0.05);--tw-shadow-colored:0 1px 2px 0 var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.drop-shadow{--tw-drop-shadow:drop-shadow(0 1px 2px rgb(0 0 0 / 0.1)) drop-shadow(0 1px 1px rgb(0 0 0 / 0.06));filter:var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow)}.backdrop-blur-md{--tw-backdrop-blur:blur(12px);-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}.backdrop-blur-sm{--tw-backdrop-blur:blur(4px);-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}.transition{transition-property:color, background-color, border-color, fill, stroke, opacity, box-shadow, transform, filter, -webkit-text-decoration-color, -webkit-backdrop-filter;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, backdrop-filter;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, backdrop-filter, -webkit-text-decoration-color, -webkit-backdrop-filter;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.transition-opacity{transition-property:opacity;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.duration-700{transition-duration:700ms}.selection\:bg-gold-500\/20 *::selection{background-color:rgb(197 160 89 / 0.2)}.selection\:text-espresso-900 *::selection{--tw-text-opacity:1;color:rgb(44 36 30 / var(--tw-text-opacity, 1))}.selection\:bg-gold-500\/20::selection{background-color:rgb(197 160 89 / 0.2)}.selection\:text-espresso-900::selection{--tw-text-opacity:1;color:rgb(44 36 30 / var(--tw-text-opacity, 1))}.hover\:bg-cream-100:hover{--tw-bg-opacity:1;background-color:rgb(243 236 225 / var(--tw-bg-opacity, 1))}.hover\:bg-cream-200:hover{--tw-bg-opacity:1;background-color:rgb(232 222 200 / var(--tw-bg-opacity, 1))}.hover\:bg-cream-50:hover{--tw-bg-opacity:1;background-color:rgb(250 247 242 / var(--tw-bg-opacity, 1))}.hover\:bg-espresso-800:hover{--tw-bg-opacity:1;background-color:rgb(61 50 41 / var(--tw-bg-opacity, 1))}.hover\:bg-red-700:hover{--tw-bg-opacity:1;background-color:rgb(185 28 28 / var(--tw-bg-opacity, 1))}.hover\:bg-white\/60:hover{background-color:rgb(255 255 255 / 0.6)}.hover\:bg-emerald-700:hover{--tw-bg-opacity:1;background-color:rgb(4 120 87 / var(--tw-bg-opacity, 1))}.focus\:border-gold-500:focus{--tw-border-opacity:1;border-color:rgb(197 160 89 / var(--tw-border-opacity, 1))}.focus\:outline-none:focus{outline:2px solid transparent;outline-offset:2px}.focus\:ring-2:focus{--tw-ring-offset-shadow:var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);--tw-ring-shadow:var(--tw-ring-inset) 0 0 0 calc(2px + var(--tw-ring-offset-width)) var(--tw-ring-color);box-shadow:var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow, 0 0 #0000)}.focus\:ring-gold-500\/40:focus{--tw-ring-color:rgb(197 160 89 / 0.4)}.disabled\:opacity-60:disabled{opacity:0.6}.group:hover .group-hover\:opacity-100{opacity:1}@media (min-width: 640px){.sm\:bottom-5{bottom:1.25rem}.sm\:right-6{right:1.5rem}.sm\:col-span-2{grid-column:span 2 / span 2}.sm\:col-span-3{grid-column:span 3 / span 3}.sm\:col-span-5{grid-column:span 5 / span 5}.sm\:h-36{height:9rem}.sm\:h-72{height:18rem}.sm\:h-80{height:20rem}.sm\:h-96{height:24rem}.sm\:h-\[460px\]{height:460px}.sm\:h-\[500px\]{height:500px}.sm\:h-\[520px\]{height:520px}.sm\:h-\[560px\]{height:560px}.sm\:h-\[620px\]{height:620px}.sm\:w-36{width:9rem}.sm\:w-72{width:18rem}.sm\:w-80{width:20rem}.sm\:w-\[460px\]{width:460px}.sm\:w-\[500px\]{width:500px}.sm\:w-\[520px\]{width:520px}.sm\:w-\[560px\]{width:560px}.sm\:w-\[620px\]{width:620px}.sm\:w-auto{width:auto}.sm\:grid-cols-12{grid-template-columns:repeat(12, minmax(0, 1fr))}.sm\:grid-cols-2{grid-template-columns:repeat(2, minmax(0, 1fr))}.sm\:grid-cols-5{grid-template-columns:repeat(5, minmax(0, 1fr))}.sm\:flex-row{flex-direction:row}.sm\:items-center{align-items:center}.sm\:gap-10{gap:2.5rem}.sm\:gap-5{gap:1.25rem}.sm\:gap-8{gap:2rem}.sm\:p-10{padding:2.5rem}.sm\:p-4{padding:1rem}.sm\:p-6{padding:1.5rem}.sm\:p-8{padding:2rem}.sm\:p-9{padding:2.25rem}.sm\:px-14{padding-left:3.5rem;padding-right:3.5rem}.sm\:px-6{padding-left:1.5rem;padding-right:1.5rem}.sm\:py-16{padding-top:4rem;padding-bottom:4rem}.sm\:py-20{padding-top:5rem;padding-bottom:5rem}.sm\:py-24{padding-top:6rem;padding-bottom:6rem}.sm\:text-2xl{font-size:1.5rem;line-height:2rem}.sm\:text-3xl{font-size:1.875rem;line-height:2.25rem}.sm\:text-4xl{font-size:2.25rem;line-height:2.5rem}.sm\:text-5xl{font-size:3rem;line-height:1}.sm\:text-6xl{font-size:3.75rem;line-height:1}.sm\:text-base{font-size:1rem;line-height:1.5rem}.sm\:text-sm{font-size:0.875rem;line-height:1.25rem}.sm\:text-xl{font-size:1.25rem;line-height:1.75rem}.sm\:text-xs{font-size:0.75rem;line-height:1rem}}@media (min-width: 768px){.md\:col-span-6{grid-column:span 6 / span 6}.md\:mt-14{margin-top:3.5rem}.md\:grid-cols-12{grid-template-columns:repeat(12, minmax(0, 1fr))}.md\:grid-cols-2{grid-template-columns:repeat(2, minmax(0, 1fr))}.md\:flex-row{flex-direction:row}.md\:items-center{align-items:center}.md\:text-7xl{font-size:4.5rem;line-height:1}}@media (min-width: 1024px){.lg\:col-span-5{grid-column:span 5 / span 5}.lg\:col-span-7{grid-column:span 7 / span 7}.lg\:grid-cols-12{grid-template-columns:repeat(12, minmax(0, 1fr))}}</style></head>
+</head>
 <body class="paper-texture antialiased selection:bg-gold-500/20 selection:text-espresso-900">
 
   <!-- ===================================================================== -->
@@ -483,7 +559,7 @@
   <!-- ===================================================================== -->
   <main id="invitation-screen" class="hidden relative">
 
-    <!-- Background Dadu Foto 3D Besar Halus (Pengganti Logo Cincin Besar Latar Belakang) -->
+    <!-- Background Dadu Foto 3D Besar Halus -->
     <div aria-hidden="true" class="fixed inset-0 z-0 pointer-events-none flex items-center justify-center overflow-hidden">
       <div class="relative flex items-center justify-center">
         <div class="w-[330px] h-[330px] sm:w-[520px] sm:h-[520px] rounded-full border border-dashed border-gold-500/20 absolute"></div>
@@ -556,7 +632,7 @@
           Senin, 28 Desember 2026
         </p>
 
-        <!-- Divider Cincin Emas Berputar & Garis Emas (Tetap Dipertahankan) -->
+        <!-- Divider Cincin Emas Berputar & Garis Emas -->
         <div style="--stagger-delay: 460ms;" class="cover-stagger flex items-center justify-center gap-3 mb-8">
           <span class="h-px w-16 bg-gradient-to-r from-transparent to-gold-500"></span>
           <svg class="w-20 h-12 text-gold-600 overflow-visible" viewBox="0 0 96 56" fill="none">
@@ -573,16 +649,12 @@
               </linearGradient>
             </defs>
             <g class="ring-gif-spin">
-              <!-- Cincin Kiri -->
               <circle cx="38" cy="32" r="14.5" stroke="url(#coverRingGoldGrad1)" stroke-width="2.5"></circle>
               <circle cx="38" cy="32" r="11.8" stroke="#C5A059" stroke-opacity="0.4" stroke-width="0.7"></circle>
-              <!-- Cincin Kanan Bertaut -->
               <circle cx="58" cy="32" r="14.5" stroke="url(#coverRingGoldGrad2)" stroke-width="2.5"></circle>
               <circle cx="58" cy="32" r="11.8" stroke="#C5A059" stroke-opacity="0.4" stroke-width="0.7"></circle>
-              <!-- Berlian di Atas Cincin -->
               <polygon points="58,10.5 62.2,14.8 58,18.2 53.8,14.8" fill="#FAF7F2" stroke="#9E7B36" stroke-width="1.2"></polygon>
             </g>
-            <!-- Kilau Cahaya Berlian -->
             <g class="diamond-sparkle">
               <path d="M58 3.5 L58 7.5 M49.5 8.5 L52.5 11 M66.5 8.5 L63.5 11" stroke="#C5A059" stroke-width="1.2" stroke-linecap="round"></path>
             </g>
@@ -593,7 +665,7 @@
         <!-- Bingkai Poster Editorial Pembuka (Menggunakan foto-1.jpg Pose Mengintip Kiri & Kanan) -->
         <div style="--stagger-delay: 520ms;" class="cover-stagger max-w-sm mx-auto mb-7">
           <div onclick="openPhotoLightbox(0)" class="editorial-photo-card relative aspect-[3/4] rounded-2xl overflow-hidden border border-gold-500/50 shadow-luxury bg-[#1e6fb8] cursor-pointer group">
-            <img id="editorial-photo-0" src="https://placehold.co/600x800/1e6fb8/FAF7F2?text=Foto+1+(Peek-a-Boo)" alt="Potret Editorial Pembuka" onerror="this.onerror=null;this.src='https://placehold.co/600x800/1e6fb8/FAF7F2?text=Foto+1+(Peek-a-Boo)';" class="w-full h-full object-cover object-center">
+            <img id="editorial-photo-0" src="./foto-1.jpg" alt="Potret Editorial Pembuka" data-photo-index="0" onerror="handleEditorialPhotoError(this, 0)" class="w-full h-full object-cover object-center">
             <!-- Overlay Tipografi Editorial di Ruang Biru Tengah Atas -->
             <div class="absolute inset-x-0 top-0 pt-5 pb-10 px-4 bg-gradient-to-b from-black/30 via-black/10 to-transparent pointer-events-none text-center">
               <span class="block text-[9px] uppercase tracking-[0.35em] text-gold-300 font-semibold mb-1">Save The Date</span>
@@ -666,15 +738,15 @@
             <span class="text-[11px] sm:text-xs font-semibold uppercase tracking-wider text-stone-500 mt-1 block">Hari</span>
           </div>
           <div style="--reveal-delay: 250ms;" class="reveal-on-scroll reveal-zoom-soft bg-white rounded-2xl p-3 sm:p-6 shadow-luxury border border-gold-500/35">
-            <span id="cd-hours" class="block font-serif text-3xl sm:text-5xl font-bold text-gold-gradient">16</span>
+            <span id="cd-hours" class="block font-serif text-3xl sm:text-5xl font-bold text-gold-gradient">17</span>
             <span class="text-[11px] sm:text-xs font-semibold uppercase tracking-wider text-stone-500 mt-1 block">Jam</span>
           </div>
           <div style="--reveal-delay: 340ms;" class="reveal-on-scroll reveal-zoom-soft bg-white rounded-2xl p-3 sm:p-6 shadow-luxury border border-gold-500/35">
-            <span id="cd-minutes" class="block font-serif text-3xl sm:text-5xl font-bold text-gold-gradient">11</span>
+            <span id="cd-minutes" class="block font-serif text-3xl sm:text-5xl font-bold text-gold-gradient">14</span>
             <span class="text-[11px] sm:text-xs font-semibold uppercase tracking-wider text-stone-500 mt-1 block">Menit</span>
           </div>
           <div style="--reveal-delay: 430ms;" class="reveal-on-scroll reveal-zoom-soft bg-white rounded-2xl p-3 sm:p-6 shadow-luxury border border-gold-500/35">
-            <span id="cd-seconds" class="block font-serif text-3xl sm:text-5xl font-bold text-gold-gradient">15</span>
+            <span id="cd-seconds" class="block font-serif text-3xl sm:text-5xl font-bold text-gold-gradient">12</span>
             <span class="text-[11px] sm:text-xs font-semibold uppercase tracking-wider text-stone-500 mt-1 block">Detik</span>
           </div>
         </div>
@@ -759,7 +831,7 @@
         <div style="--reveal-delay: 180ms;" class="reveal-on-scroll reveal-fade-left md:col-span-6">
           <div class="bg-white p-3.5 sm:p-4 luxury-arch-frame shadow-luxury border border-gold-500/40">
             <div onclick="openPhotoLightbox(1)" class="editorial-photo-card relative aspect-[3/4] luxury-arch-frame overflow-hidden bg-[#1e6fb8] cursor-pointer group">
-              <img id="editorial-photo-1" src="https://placehold.co/600x800/1e6fb8/FAF7F2?text=Foto+2+(Arch+Frame)" alt="Potret Kebersamaan Mempelai 1" onerror="this.onerror=null;this.src='https://placehold.co/600x800/1e6fb8/FAF7F2?text=Foto+2+(Arch+Frame)';" class="w-full h-full object-cover object-bottom">
+              <img id="editorial-photo-1" src="./foto-2.jpg" alt="Potret Kebersamaan Mempelai 1" data-photo-index="1" onerror="handleEditorialPhotoError(this, 1)" class="w-full h-full object-cover object-bottom">
               <!-- Sentuhan Tipografi Halus di Ruang Biru Atas -->
               <div class="absolute inset-x-0 top-10 text-center pointer-events-none px-4">
                 <p class="font-serif italic text-lg sm:text-xl text-white/95 drop-shadow">“Awal dari Selamanya”</p>
@@ -780,7 +852,7 @@
         <div style="--reveal-delay: 320ms;" class="reveal-on-scroll reveal-fade-right md:col-span-6 md:mt-14">
           <div class="bg-white p-3.5 sm:p-4 rounded-3xl shadow-luxury luxury-frame">
             <div onclick="openPhotoLightbox(2)" class="editorial-photo-card relative aspect-[3/4] rounded-2xl overflow-hidden bg-[#1e6fb8] cursor-pointer group">
-              <img id="editorial-photo-2" src="https://placehold.co/600x800/1e6fb8/FAF7F2?text=Foto+3+(Editorial+Card)" alt="Potret Kebersamaan Mempelai 2" onerror="this.onerror=null;this.src='https://placehold.co/600x800/1e6fb8/FAF7F2?text=Foto+3+(Editorial+Card)';" class="w-full h-full object-cover object-bottom">
+              <img id="editorial-photo-2" src="./foto-3.jpg" alt="Potret Kebersamaan Mempelai 2" data-photo-index="2" onerror="handleEditorialPhotoError(this, 2)" class="w-full h-full object-cover object-bottom">
               <!-- Sentuhan Tipografi Halus di Ruang Biru Atas -->
               <div class="absolute inset-x-0 top-8 text-center pointer-events-none px-5">
                 <span class="text-[9px] uppercase tracking-[0.3em] text-gold-300 font-semibold block mb-1">28 Desember 2026</span>
@@ -984,7 +1056,7 @@
         ×
       </button>
       <div class="aspect-[3/4] w-full rounded-2xl overflow-hidden bg-[#1e6fb8]">
-        <img id="lightbox-preview-img" src="foto-1.jpg" alt="Pratinjau Foto Mempelai" class="w-full h-full object-cover">
+        <img id="lightbox-preview-img" src="./foto-1.jpg" alt="Pratinjau Foto Mempelai" class="w-full h-full object-cover">
       </div>
       <div class="pt-3 pb-1 px-2 flex items-center justify-between gap-2">
         <p id="lightbox-caption" class="font-serif italic text-base text-espresso-900">Potret Mempelai</p>
@@ -1202,7 +1274,7 @@ Keluarga Besar Bapak Rahmat" class="w-full px-3.5 py-2.5 rounded-xl bg-cream-50 
           </div>
         </div>
 
-        <!-- TAB 5: EDIT NAMA MEMPELAI (OTOMATIS SINKRON KE GOOGLE SHEETS) -->
+        <!-- TAB 5: EDIT NAMA MEMPELAI & KOMPRESOR FOTO SIAP GITHUB -->
         <div id="tab-content-couple" class="space-y-4 hidden">
           <div class="p-3.5 rounded-2xl bg-cream-50 border border-gold-500/30 text-xs text-stone-600 leading-relaxed">
             <strong>Info Sinkronisasi:</strong> Jika Google Sheets sudah terhubung di Tab 3, klik <strong>"Simpan Perubahan Nama Mempelai"</strong> langsung memperbarui nama di seluruh HP tamu secara otomatis tanpa perlu upload ulang ke GitHub.
@@ -1238,14 +1310,14 @@ Keluarga Besar Bapak Rahmat" class="w-full px-3.5 py-2.5 rounded-xl bg-cream-50 
               <input type="text" id="edit-groom-parents" required="" class="w-full px-3.5 py-2 rounded-xl bg-cream-50 border border-gold-500/30 text-xs font-medium">
             </div>
 
-            <!-- Uji Coba & Kompres Foto Otomatis untuk Dadu Foto 3D -->
+            <!-- Uji Coba & Kompres Foto Otomatis untuk Galeri & Dadu Foto 3D -->
             <div class="p-3.5 rounded-2xl bg-cream-50 border border-gold-500/30 space-y-2.5">
               <div class="flex items-center justify-between flex-wrap gap-1">
-                <span class="text-xs font-bold text-espresso-900">Dadu Foto 3D &amp; Kompresor Siap GitHub</span>
+                <span class="text-xs font-bold text-espresso-900">Galeri &amp; Dadu 3D • Kompresor Siap GitHub</span>
                 <span class="text-[10px] text-gold-700 font-semibold">foto-1.jpg • foto-2.jpg • foto-3.jpg</span>
               </div>
               <p class="text-[11px] text-stone-600 leading-relaxed">
-                Pilih ke-3 foto studio Anda di bawah ini untuk otomatis dikompres menjadi ukuran ringan (<strong>&lt; 300 KB</strong>, bebas error <em>file too large</em> di GitHub), lalu unduh dan unggah ke GitHub:
+                Pilih ke-3 foto studio Anda di bawah ini untuk otomatis dikompres &amp; dikonversi menjadi format JPEG standar web ringan (<strong>&lt; 300 KB</strong>), lalu unduh dan unggah ke GitHub:
               </p>
               <div class="grid grid-cols-3 gap-2">
                 <label class="p-2 rounded-xl bg-white border border-gold-500/30 text-center text-[11px] font-semibold text-espresso-900 hover:bg-cream-100 cursor-pointer">
@@ -1452,7 +1524,7 @@ function getOrCreateSheet(ss, name, headers) {
       "groomShort": "Iqbal",
       "groomFull": "Iqbal",
       "groomParents": "Bapak Drs. Bambang Wijaya & Ibu Sri Wahyuni"
-};
+    };
 
     // Helper penyimpanan aman (localStorage dengan fallback memori jika terblokir)
     const memoryStorageFallback = {};
@@ -1993,6 +2065,7 @@ function getOrCreateSheet(ss, name, headers) {
       docClone.querySelector("#invitation-screen")?.classList.add("hidden");
       docClone.querySelector("#demo-modal")?.classList.add("hidden");
       docClone.querySelector("#admin-auth-modal")?.classList.add("hidden");
+      docClone.querySelector("#photo-lightbox-modal")?.classList.add("hidden");
       docClone.querySelector("#url-token-banner")?.classList.add("hidden");
       docClone.querySelector("#gate-error-box")?.classList.add("hidden");
       docClone.querySelector("#rsvp-calendar-prompt")?.classList.add("hidden");
@@ -2039,6 +2112,15 @@ function getOrCreateSheet(ss, name, headers) {
       ["#panel-guest-list", "#admin-rsvp-list", "#wishes-list", "#bg-3d-dice-container", "#popup-3d-dice-container"].forEach((sel) => {
         const el = docClone.querySelector(sel);
         if (el) el.innerHTML = "";
+      });
+
+      // Reset src gambar editorial ke path relatif bersih
+      [0, 1, 2].forEach((idx) => {
+        const img = docClone.querySelector(`#editorial-photo-${idx}`);
+        if (img) {
+          img.setAttribute("src", `./foto-${idx + 1}.jpg`);
+          img.removeAttribute("data-retrying");
+        }
       });
 
       const rawDocHtml = "<!DOCTYPE html>\n" + docClone.outerHTML;
@@ -2621,89 +2703,187 @@ function getOrCreateSheet(ss, name, headers) {
     });
 
     // =========================================================================
-    // 8. DADU FOTO 3D INTERAKTIF (THREE.JS - BACKGROUND ASLI DIPERTAHANKAN)
+    // 8. GALERI EDITORIAL, LIGHTBOX & DADU FOTO 3D INTERAKTIF (THREE.JS)
     // =========================================================================
     const COUPLE_PHOTO_FILES = ["foto-1.jpg", "foto-2.jpg", "foto-3.jpg"];
     let isPopupDismissedByUser = false;
+    let currentLightboxIndex = 0;
+    const compressedCouplePhotos = [null, null, null];
 
-    let bgDiceScene, bgDiceCamera, bgDiceRenderer, bgDiceGroup, bgDiceMesh;
-    let popupDiceScene, popupDiceCamera, popupDiceRenderer, popupDiceGroup, popupDiceMesh;
-    let isPopupDiceDragging = false;
-    let prevPopupPointer = { x: 0, y: 0 };
-    let popupDiceVelocity = { x: 0.005, y: 0.008 };
-    let isPopupDiceRolling = false;
-    let popupRollProgress = 0;
-    let popupRollStartQuat = null;
-    let popupRollTargetQuat = null;
+    const loadResilientCoupleImage = window.loadResilientCoupleImage;
 
-    function createPhotoCubeFaceTexture(img, faceIndex) {
+    // Lightbox Pratinjau Foto Layar Penuh
+    const LIGHTBOX_CAPTIONS = [
+      "Save The Date — Potret Pembuka",
+      "Chapter I — Dua Hati dalam Satu Langkah",
+      "Chapter II — Saling Menguatkan & Menemani"
+    ];
+
+    function updateLightboxContent() {
+      const previewImg = document.getElementById("lightbox-preview-img");
+      const captionEl = document.getElementById("lightbox-caption");
+      const sourceImg = document.getElementById(`editorial-photo-${currentLightboxIndex}`);
+      if (previewImg && sourceImg) {
+        previewImg.src = sourceImg.src;
+      }
+      if (captionEl) {
+        captionEl.textContent = LIGHTBOX_CAPTIONS[currentLightboxIndex] || "Potret Mempelai";
+      }
+    }
+
+    window.openPhotoLightbox = function (index) {
+      currentLightboxIndex = (index + 3) % 3;
+      updateLightboxContent();
+      document.getElementById("photo-lightbox-modal")?.classList.remove("hidden");
+    };
+
+    window.closePhotoLightbox = function (event) {
+      if (event && event.target && event.target.id !== "photo-lightbox-modal") return;
+      document.getElementById("photo-lightbox-modal")?.classList.add("hidden");
+    };
+
+    window.stepPhotoLightbox = function (delta) {
+      currentLightboxIndex = (currentLightboxIndex + delta + 3) % 3;
+      updateLightboxContent();
+    };
+
+    // Kompresor & Pratinjau Foto Lokal di Tab 5 Panel Admin
+    window.previewLocalCouplePhoto = function (index, inputEl) {
+      const file = inputEl.files && inputEl.files[0];
+      if (!file) return;
+
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        const img = new Image();
+        img.onload = () => {
+          const maxSide = 1200;
+          let targetW = img.width;
+          let targetH = img.height;
+          if (targetW > maxSide || targetH > maxSide) {
+            if (targetW > targetH) {
+              targetH = Math.round((targetH * maxSide) / targetW);
+              targetW = maxSide;
+            } else {
+              targetW = Math.round((targetW * maxSide) / targetH);
+              targetH = maxSide;
+            }
+          }
+
+          const canvas = document.createElement("canvas");
+          canvas.width = targetW;
+          canvas.height = targetH;
+          const ctx = canvas.getContext("2d");
+          ctx.drawImage(img, 0, 0, targetW, targetH);
+
+          const compressedDataUrl = canvas.toDataURL("image/jpeg", 0.84);
+          compressedCouplePhotos[index] = compressedDataUrl;
+
+          const editorialImg = document.getElementById(`editorial-photo-${index}`);
+          if (editorialImg) editorialImg.src = compressedDataUrl;
+
+          const dlBtn = document.getElementById(`btn-dl-foto-${index + 1}`);
+          if (dlBtn) {
+            dlBtn.disabled = false;
+            dlBtn.className = "py-1.5 px-2 rounded-lg btn-gold text-white text-[10px] font-semibold transition cursor-pointer";
+          }
+
+          const diceProbe = new Image();
+          diceProbe.onload = () => applyPhotoToDiceFaces(index, diceProbe);
+          diceProbe.src = compressedDataUrl;
+
+          showToast(`Foto ${index + 1} berhasil dikompres & diperbarui pada pratinjau!`, "success");
+        };
+        img.src = ev.target.result;
+      };
+      reader.readAsDataURL(file);
+    };
+
+    window.downloadCompressedCouplePhoto = function (index) {
+      const dataUrl = compressedCouplePhotos[index];
+      if (!dataUrl) return;
+      const link = document.createElement("a");
+      link.href = dataUrl;
+      link.download = `foto-${index + 1}.jpg`;
+      link.click();
+      showToast(`File foto-${index + 1}.jpg siap diunggah ke GitHub!`, "success");
+    };
+
+    // Pembuatan Tekstur Dadu 3D (Three.js)
+    function createFallbackFaceTexture(index) {
       const canvas = document.createElement("canvas");
       canvas.width = 512;
       canvas.height = 512;
       const ctx = canvas.getContext("2d");
 
-      let backdropColor = "#2176bd";
-      if (img) {
-        try {
-          const sampleCanvas = document.createElement("canvas");
-          sampleCanvas.width = 16;
-          sampleCanvas.height = 16;
-          const sCtx = sampleCanvas.getContext("2d");
-          sCtx.drawImage(img, 0, 0, 16, 16);
-          const px = sCtx.getImageData(2, 2, 1, 1).data;
-          backdropColor = `rgb(${px[0]}, ${px[1]}, ${px[2]})`;
-        } catch (e) {
-          backdropColor = "#2176bd";
-        }
-      }
-
-      ctx.fillStyle = backdropColor;
+      const grad = ctx.createLinearGradient(0, 0, 512, 512);
+      grad.addColorStop(0, "#195A96");
+      grad.addColorStop(1, "#267BC7");
+      ctx.fillStyle = grad;
       ctx.fillRect(0, 0, 512, 512);
-
-      if (img && img.naturalWidth > 0) {
-        const scale = Math.min(488 / img.naturalWidth, 488 / img.naturalHeight);
-        const w = img.naturalWidth * scale;
-        const h = img.naturalHeight * scale;
-        ctx.drawImage(img, (512 - w) / 2, (512 - h) / 2, w, h);
-      } else {
-        const grad = ctx.createLinearGradient(0, 0, 512, 512);
-        grad.addColorStop(0, "#1d6fb8");
-        grad.addColorStop(1, "#155794");
-        ctx.fillStyle = grad;
-        ctx.fillRect(0, 0, 512, 512);
-
-        ctx.fillStyle = "#FAF7F2";
-        ctx.font = "600 34px Georgia, serif";
-        ctx.textAlign = "center";
-        ctx.fillText(`${coupleProfile.brideShort} & ${coupleProfile.groomShort}`, 256, 242);
-
-        ctx.fillStyle = "#E5CE94";
-        ctx.font = "600 20px sans-serif";
-        ctx.fillText(`FOTO #${(faceIndex % 3) + 1}`, 256, 286);
-      }
 
       ctx.strokeStyle = "#C5A059";
       ctx.lineWidth = 10;
-      ctx.strokeRect(8, 8, 496, 496);
+      ctx.strokeRect(20, 20, 472, 472);
+
+      ctx.fillStyle = "#FAF7F2";
+      ctx.font = "italic 600 54px 'Cormorant Garamond', Georgia, serif";
+      ctx.textAlign = "center";
+      ctx.fillText(`${coupleProfile.brideShort} & ${coupleProfile.groomShort}`, 256, 246);
+
+      ctx.fillStyle = "#E5CE94";
+      ctx.font = "600 22px 'Plus Jakarta Sans', sans-serif";
+      ctx.fillText(`28 • 12 • 2026  •  #${index + 1}`, 256, 296);
 
       const tex = new THREE.CanvasTexture(canvas);
-      tex.anisotropy = 4;
+      tex.needsUpdate = true;
       return tex;
     }
 
+    function createCroppedPhotoTexture(img) {
+      const canvas = document.createElement("canvas");
+      canvas.width = 512;
+      canvas.height = 512;
+      const ctx = canvas.getContext("2d");
+
+      const srcW = img.naturalWidth || img.width;
+      const srcH = img.naturalHeight || img.height;
+      const side = Math.min(srcW, srcH);
+      const offsetX = (srcW - side) / 2;
+      const offsetY = Math.max(0, srcH - side); // Fokus ke subjek mempelai
+
+      ctx.drawImage(img, offsetX, offsetY, side, side, 0, 0, 512, 512);
+      ctx.strokeStyle = "rgba(197, 160, 89, 0.85)";
+      ctx.lineWidth = 12;
+      ctx.strokeRect(6, 6, 500, 500);
+
+      const tex = new THREE.CanvasTexture(canvas);
+      tex.needsUpdate = true;
+      return tex;
+    }
+
+    const bgDiceMaterials = [];
+    const popupDiceMaterials = [];
+    let popupDiceMesh = null;
+    let bgDiceMesh = null;
+    let popupTargetRotX = 0.35;
+    let popupTargetRotY = 0.65;
+    let isPopupDiceDragging = false;
+    let prevPointerX = 0;
+    let prevPointerY = 0;
+
     function applyPhotoToDiceFaces(photoIndex, img) {
-      if (typeof THREE === "undefined") return;
-      for (let faceIdx = photoIndex; faceIdx < 6; faceIdx += 3) {
-        const tex = createPhotoCubeFaceTexture(img, faceIdx);
-        if (bgDiceMesh && bgDiceMesh.material[faceIdx]) {
-          bgDiceMesh.material[faceIdx].map = tex;
-          bgDiceMesh.material[faceIdx].needsUpdate = true;
+      const tex = createCroppedPhotoTexture(img);
+      const faceIndices = [photoIndex, photoIndex + 3];
+      faceIndices.forEach((fIdx) => {
+        if (bgDiceMaterials[fIdx]) {
+          bgDiceMaterials[fIdx].map = tex;
+          bgDiceMaterials[fIdx].needsUpdate = true;
         }
-        if (popupDiceMesh && popupDiceMesh.material[faceIdx]) {
-          popupDiceMesh.material[faceIdx].map = tex;
-          popupDiceMesh.material[faceIdx].needsUpdate = true;
+        if (popupDiceMaterials[fIdx]) {
+          popupDiceMaterials[fIdx].map = tex;
+          popupDiceMaterials[fIdx].needsUpdate = true;
         }
-      }
+      });
     }
 
     function initCouple3DDice() {
@@ -2713,96 +2893,61 @@ function getOrCreateSheet(ss, name, headers) {
       const popupContainer = document.getElementById("popup-3d-dice-container");
       if (!bgContainer || !popupContainer) return;
 
-      const initialMaterialsBg = [];
-      const initialMaterialsPopup = [];
       for (let i = 0; i < 6; i++) {
-        const placeholderTex = createPhotoCubeFaceTexture(null, i);
-        initialMaterialsBg.push(new THREE.MeshStandardMaterial({
-          map: placeholderTex,
-          roughness: 0.3,
-          metalness: 0.08
-        }));
-        initialMaterialsPopup.push(new THREE.MeshStandardMaterial({
-          map: placeholderTex,
-          roughness: 0.28,
-          metalness: 0.1
-        }));
+        const fallbackTex = createFallbackFaceTexture(i % 3);
+        bgDiceMaterials.push(new THREE.MeshStandardMaterial({ map: fallbackTex, roughness: 0.45, metalness: 0.15 }));
+        popupDiceMaterials.push(new THREE.MeshStandardMaterial({ map: fallbackTex, roughness: 0.38, metalness: 0.2 }));
       }
 
-      bgDiceScene = new THREE.Scene();
-      bgDiceCamera = new THREE.PerspectiveCamera(40, 1, 0.1, 100);
-      bgDiceCamera.position.z = 5.4;
-
-      bgDiceRenderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
-      bgDiceRenderer.setSize(420, 420);
-      bgDiceRenderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+      // 1. Background 3D Dice Scene
+      const bgScene = new THREE.Scene();
+      const bgCamera = new THREE.PerspectiveCamera(40, 1, 0.1, 100);
+      bgCamera.position.z = 3.4;
+      const bgRenderer = new THREE.WebGLRenderer({ alpha: true, antialias: true });
+      bgRenderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+      bgRenderer.setSize(bgContainer.clientWidth || 320, bgContainer.clientHeight || 320);
       bgContainer.innerHTML = "";
-      bgContainer.appendChild(bgDiceRenderer.domElement);
+      bgContainer.appendChild(bgRenderer.domElement);
 
-      bgDiceScene.add(new THREE.AmbientLight(0xffffff, 0.92));
-      const bgDirLight = new THREE.DirectionalLight(0xffffff, 0.55);
-      bgDirLight.position.set(4, 6, 7);
-      bgDiceScene.add(bgDirLight);
+      bgScene.add(new THREE.AmbientLight(0xffffff, 0.95));
+      const bgDirLight = new THREE.DirectionalLight(0xfff5e0, 0.6);
+      bgDirLight.position.set(4, 6, 5);
+      bgScene.add(bgDirLight);
 
-      bgDiceGroup = new THREE.Group();
-      const bgGeo = new THREE.BoxGeometry(2.5, 2.5, 2.5);
-      bgDiceMesh = new THREE.Mesh(bgGeo, initialMaterialsBg);
-      bgDiceGroup.add(bgDiceMesh);
+      bgDiceMesh = new THREE.Mesh(new THREE.BoxGeometry(1.65, 1.65, 1.65), bgDiceMaterials);
+      bgScene.add(bgDiceMesh);
 
-      const bgEdges = new THREE.LineSegments(
-        new THREE.EdgesGeometry(bgGeo),
-        new THREE.LineBasicMaterial({ color: 0xc5a059, transparent: true, opacity: 0.5 })
-      );
-      bgDiceGroup.add(bgEdges);
-      bgDiceGroup.rotation.set(0.35, -0.45, 0);
-      bgDiceScene.add(bgDiceGroup);
-
-      popupDiceScene = new THREE.Scene();
-      popupDiceCamera = new THREE.PerspectiveCamera(42, 1, 0.1, 100);
-      popupDiceCamera.position.z = 5.3;
-
-      popupDiceRenderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
-      popupDiceRenderer.setSize(220, 220);
-      popupDiceRenderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+      // 2. Pop-Up Floating 3D Dice Scene
+      const popScene = new THREE.Scene();
+      const popCamera = new THREE.PerspectiveCamera(40, 1, 0.1, 100);
+      popCamera.position.z = 3.2;
+      const popRenderer = new THREE.WebGLRenderer({ alpha: true, antialias: true });
+      popRenderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+      popRenderer.setSize(popupContainer.clientWidth || 128, popupContainer.clientHeight || 128);
       popupContainer.innerHTML = "";
-      popupContainer.appendChild(popupDiceRenderer.domElement);
+      popupContainer.appendChild(popRenderer.domElement);
 
-      popupDiceScene.add(new THREE.AmbientLight(0xffffff, 0.92));
-      const popDirLight = new THREE.DirectionalLight(0xffffff, 0.6);
-      popDirLight.position.set(5, 7, 8);
-      popupDiceScene.add(popDirLight);
+      popScene.add(new THREE.AmbientLight(0xffffff, 0.95));
+      const popDirLight = new THREE.DirectionalLight(0xfff5e0, 0.7);
+      popDirLight.position.set(3, 5, 5);
+      popScene.add(popDirLight);
 
-      popupDiceGroup = new THREE.Group();
-      const popGeo = new THREE.BoxGeometry(2.55, 2.55, 2.55);
-      popupDiceMesh = new THREE.Mesh(popGeo, initialMaterialsPopup);
-      popupDiceGroup.add(popupDiceMesh);
+      popupDiceMesh = new THREE.Mesh(new THREE.BoxGeometry(1.65, 1.65, 1.65), popupDiceMaterials);
+      popScene.add(popupDiceMesh);
 
-      const popEdges = new THREE.LineSegments(
-        new THREE.EdgesGeometry(popGeo),
-        new THREE.LineBasicMaterial({ color: 0xc5a059, transparent: true, opacity: 0.65 })
-      );
-      popupDiceGroup.add(popEdges);
-      popupDiceGroup.rotation.set(0.32, -0.42, 0);
-      popupDiceScene.add(popupDiceGroup);
-
-      popupRollStartQuat = new THREE.Quaternion();
-      popupRollTargetQuat = new THREE.Quaternion();
-
-      const popCanvas = popupDiceRenderer.domElement;
+      // Interaksi Drag Mouse & Touch pada Pop-Up Dadu 3D
+      const popCanvas = popRenderer.domElement;
       popCanvas.addEventListener("mousedown", (e) => {
         isPopupDiceDragging = true;
-        isPopupDiceRolling = false;
-        prevPopupPointer = { x: e.clientX, y: e.clientY };
+        prevPointerX = e.clientX;
+        prevPointerY = e.clientY;
       });
       window.addEventListener("mousemove", (e) => {
         if (!isPopupDiceDragging) return;
-        const dx = e.clientX - prevPopupPointer.x;
-        const dy = e.clientY - prevPopupPointer.y;
-        popupDiceVelocity.y = dx * 0.012;
-        popupDiceVelocity.x = dy * 0.012;
-        popupDiceGroup.rotation.y += popupDiceVelocity.y;
-        popupDiceGroup.rotation.x += popupDiceVelocity.x;
-        prevPopupPointer = { x: e.clientX, y: e.clientY };
+        popupTargetRotY += (e.clientX - prevPointerX) * 0.015;
+        popupTargetRotX += (e.clientY - prevPointerY) * 0.015;
+        prevPointerX = e.clientX;
+        prevPointerY = e.clientY;
       });
       window.addEventListener("mouseup", () => {
         isPopupDiceDragging = false;
@@ -2811,260 +2956,128 @@ function getOrCreateSheet(ss, name, headers) {
       popCanvas.addEventListener("touchstart", (e) => {
         if (e.touches.length === 1) {
           isPopupDiceDragging = true;
-          isPopupDiceRolling = false;
-          prevPopupPointer = { x: e.touches[0].clientX, y: e.touches[0].clientY };
+          prevPointerX = e.touches[0].clientX;
+          prevPointerY = e.touches[0].clientY;
         }
       }, { passive: true });
       window.addEventListener("touchmove", (e) => {
         if (!isPopupDiceDragging || e.touches.length !== 1) return;
-        const dx = e.touches[0].clientX - prevPopupPointer.x;
-        const dy = e.touches[0].clientY - prevPopupPointer.y;
-        popupDiceVelocity.y = dx * 0.014;
-        popupDiceVelocity.x = dy * 0.014;
-        popupDiceGroup.rotation.y += popupDiceVelocity.y;
-        popupDiceGroup.rotation.x += popupDiceVelocity.x;
-        prevPopupPointer = { x: e.touches[0].clientX, y: e.touches[0].clientY };
+        popupTargetRotY += (e.touches[0].clientX - prevPointerX) * 0.018;
+        popupTargetRotX += (e.touches[0].clientY - prevPointerY) * 0.018;
+        prevPointerX = e.touches[0].clientX;
+        prevPointerY = e.touches[0].clientY;
       }, { passive: true });
       window.addEventListener("touchend", () => {
         isPopupDiceDragging = false;
       });
 
-      COUPLE_PHOTO_FILES.forEach((src, index) => {
-        const img = new Image();
-        img.onload = () => applyPhotoToDiceFaces(index, img);
-        img.src = src;
+      // Muat ke-3 Foto Studio ke Dadu 3D & Galeri Editorial
+      COUPLE_PHOTO_FILES.forEach((_src, index) => {
+        loadResilientCoupleImage(index, (img, resolvedUrl) => {
+          applyPhotoToDiceFaces(index, img);
+          const editorialImgEl = document.getElementById(`editorial-photo-${index}`);
+          if (editorialImgEl && !compressedCouplePhotos[index]) {
+            editorialImgEl.src = resolvedUrl;
+          }
+        });
       });
+
+      function animateCouple3DDice() {
+        requestAnimationFrame(animateCouple3DDice);
+        if (bgDiceMesh) {
+          bgDiceMesh.rotation.y += 0.004;
+          bgDiceMesh.rotation.x = Math.sin(Date.now() * 0.0006) * 0.25;
+        }
+        if (popupDiceMesh) {
+          if (!isPopupDiceDragging) {
+            popupTargetRotY += 0.01;
+          }
+          popupDiceMesh.rotation.x += (popupTargetRotX - popupDiceMesh.rotation.x) * 0.1;
+          popupDiceMesh.rotation.y += (popupTargetRotY - popupDiceMesh.rotation.y) * 0.1;
+        }
+        bgRenderer.render(bgScene, bgCamera);
+        popRenderer.render(popScene, popCamera);
+      }
 
       animateCouple3DDice();
     }
 
     window.rollCouple3DDice = function () {
-      if (!popupDiceGroup || typeof THREE === "undefined") return;
-      isPopupDiceRolling = true;
-      popupRollProgress = 0;
-      popupRollStartQuat.copy(popupDiceGroup.quaternion);
-
-      const targetEuler = new THREE.Euler(
-        (Math.floor(Math.random() * 4) + 2) * (Math.PI / 2),
-        (Math.floor(Math.random() * 4) + 2) * (Math.PI / 2),
-        Math.floor(Math.random() * 4) * (Math.PI / 2)
-      );
-      popupRollTargetQuat.setFromEuler(targetEuler);
-    };
-
-    function animateCouple3DDice() {
-      requestAnimationFrame(animateCouple3DDice);
-      const t = Date.now() * 0.002;
-
-      if (bgDiceGroup && bgDiceRenderer && bgDiceScene && bgDiceCamera) {
-        bgDiceGroup.position.y = Math.sin(t) * 0.12;
-        bgDiceGroup.rotation.y += 0.004;
-        bgDiceGroup.rotation.x += 0.002;
-        bgDiceRenderer.render(bgDiceScene, bgDiceCamera);
-      }
-
-      if (popupDiceGroup && popupDiceRenderer && popupDiceScene && popupDiceCamera) {
-        popupDiceGroup.position.y = Math.sin(t * 1.15) * 0.1;
-
-        if (isPopupDiceRolling && popupRollStartQuat && popupRollTargetQuat) {
-          popupRollProgress += 0.04;
-          const ease = 1 - Math.pow(1 - Math.min(popupRollProgress, 1), 3);
-          popupDiceGroup.quaternion.slerpQuaternions(popupRollStartQuat, popupRollTargetQuat, ease);
-          if (popupRollProgress >= 1) {
-            isPopupDiceRolling = false;
-            popupDiceVelocity = { x: 0.005, y: 0.008 };
-          }
-        } else if (!isPopupDiceDragging) {
-          popupDiceGroup.rotation.y += popupDiceVelocity.y;
-          popupDiceGroup.rotation.x += popupDiceVelocity.x;
-          popupDiceVelocity.x += (0.005 - popupDiceVelocity.x) * 0.03;
-          popupDiceVelocity.y += (0.008 - popupDiceVelocity.y) * 0.03;
-        }
-
-        popupDiceRenderer.render(popupDiceScene, popupDiceCamera);
-      }
-    }
-
-    const compressedCouplePhotos = [null, null, null];
-
-    // =========================================================================
-    // 8B. LIGHTBOX PRATINJAU FOTO LAYAR PENUH & SINKRONISASI GALERI EDITORIAL
-    // =========================================================================
-    const EDITORIAL_CAPTIONS = [
-      "Save The Date — Potret Pembuka",
-      "Chapter I — Dua Hati dalam Satu Langkah",
-      "Chapter II — Menuju Ibadah Terpanjang"
-    ];
-    let currentLightboxIndex = 0;
-
-    window.openPhotoLightbox = function (index) {
-      currentLightboxIndex = index;
-      const modal = document.getElementById("photo-lightbox-modal");
-      const imgEl = document.getElementById("lightbox-preview-img");
-      const capEl = document.getElementById("lightbox-caption");
-      const sourceImg = document.getElementById(`editorial-photo-${index}`);
-      if (!modal || !imgEl) return;
-
-      imgEl.src = compressedCouplePhotos[index] || (sourceImg ? sourceImg.src : COUPLE_PHOTO_FILES[index]);
-      if (capEl) capEl.textContent = EDITORIAL_CAPTIONS[index] || "Potret Mempelai";
-      modal.classList.remove("hidden");
-    };
-
-    window.stepPhotoLightbox = function (delta) {
-      const nextIdx = (currentLightboxIndex + delta + COUPLE_PHOTO_FILES.length) % COUPLE_PHOTO_FILES.length;
-      openPhotoLightbox(nextIdx);
-    };
-
-    window.closePhotoLightbox = function () {
-      const modal = document.getElementById("photo-lightbox-modal");
-      if (modal) modal.classList.add("hidden");
-    };
-
-    window.previewLocalCouplePhoto = function (index, inputEl) {
-      const file = inputEl.files && inputEl.files[0];
-      if (!file) return;
-      const blobUrl = URL.createObjectURL(file);
-      const img = new Image();
-      img.onload = () => {
-        applyPhotoToDiceFaces(index, img);
-
-        const maxDim = 1024;
-        const scale = Math.min(1, maxDim / Math.max(img.naturalWidth, img.naturalHeight));
-        const canvas = document.createElement("canvas");
-        canvas.width = Math.round(img.naturalWidth * scale);
-        canvas.height = Math.round(img.naturalHeight * scale);
-        const ctx = canvas.getContext("2d");
-        ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
-
-        const dataUrl = canvas.toDataURL("image/jpeg", 0.85);
-        compressedCouplePhotos[index] = dataUrl;
-        const approxKb = Math.max(1, Math.round((dataUrl.length * 3) / 4 / 1024));
-
-        // Perbarui langsung foto pada Galeri Editorial di halaman undangan
-        const editorialImgEl = document.getElementById(`editorial-photo-${index}`);
-        if (editorialImgEl) {
-          editorialImgEl.src = dataUrl;
-        }
-
-        const dlBtn = document.getElementById(`btn-dl-foto-${index + 1}`);
-        if (dlBtn) {
-          dlBtn.disabled = false;
-          dlBtn.textContent = `Unduh foto-${index + 1}.jpg (${approxKb} KB)`;
-          dlBtn.className = "py-1.5 px-2 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-[10px] font-semibold transition cursor-pointer";
-        }
-
-        URL.revokeObjectURL(blobUrl);
-        showToast(`Foto ${index + 1} dikompres (${approxKb} KB) & siap diunduh!`, "success");
-      };
-      img.src = blobUrl;
-    };
-
-    window.downloadCompressedCouplePhoto = function (index) {
-      const dataUrl = compressedCouplePhotos[index];
-      if (!dataUrl) {
-        showToast(`Pilih Foto ${index + 1} terlebih dahulu.`, "error");
-        return;
-      }
-      const link = document.createElement("a");
-      link.href = dataUrl;
-      link.download = `foto-${index + 1}.jpg`;
-      link.click();
-      showToast(`File foto-${index + 1}.jpg berhasil diunduh!`, "success");
+      popupTargetRotX += (Math.random() - 0.5) * Math.PI * 2.5;
+      popupTargetRotY += Math.PI * (1.2 + Math.random() * 1.5);
     };
 
     window.dismissCoupleScrollPopup = function () {
       isPopupDismissedByUser = true;
-      const popupEl = document.getElementById("couple-scroll-popup");
-      if (popupEl) popupEl.classList.remove("is-visible");
+      document.getElementById("couple-scroll-popup")?.classList.remove("is-visible");
     };
 
-    function handleInvitationScrollPopup() {
+    window.addEventListener("scroll", () => {
       const invScreen = document.getElementById("invitation-screen");
       const popupEl = document.getElementById("couple-scroll-popup");
-      if (!invScreen || !popupEl || invScreen.classList.contains("hidden")) return;
+      if (!invScreen || !popupEl || invScreen.classList.contains("hidden") || isPopupDismissedByUser) return;
 
-      if (isPopupDismissedByUser) {
-        popupEl.classList.remove("is-visible");
-        return;
-      }
-
-      const scrollY = window.scrollY || window.pageYOffset;
-      if (scrollY > 240) {
+      if (window.scrollY > window.innerHeight * 0.65) {
         popupEl.classList.add("is-visible");
       } else {
         popupEl.classList.remove("is-visible");
       }
-    }
-
-    window.addEventListener("scroll", handleInvitationScrollPopup, { passive: true });
+    }, { passive: true });
 
     // =========================================================================
-    // 9. KONTROLER ANIMASI SCROLL-REVEAL DUA ARAH (MUNCUL & HILANG BERTAHAP)
+    // 9. SISTEM ANIMASI SCROLL-REVEAL DUA ARAH (MUNCUL & HILANG BERTAHAP)
     // =========================================================================
-    let weddingScrollObserver = null;
+    let scrollRevealObserver = null;
 
-    function initScrollRevealAnimations() {
-      const revealElements = document.querySelectorAll(".reveal-on-scroll");
-      if (!revealElements.length) return;
-
+    function initScrollReveal() {
+      const revealEls = document.querySelectorAll(".reveal-on-scroll");
       if (!("IntersectionObserver" in window)) {
-        revealElements.forEach((el) => el.classList.add("is-revealed"));
+        revealEls.forEach((el) => el.classList.add("is-revealed"));
         return;
       }
 
-      if (weddingScrollObserver) {
-        weddingScrollObserver.disconnect();
+      if (scrollRevealObserver) {
+        scrollRevealObserver.disconnect();
       }
 
-      weddingScrollObserver = new IntersectionObserver(
+      scrollRevealObserver = new IntersectionObserver(
         (entries) => {
           entries.forEach((entry) => {
             if (entry.isIntersecting) {
-              // Muncul bertahap saat tamu menggeser layar ke bawah
               entry.target.classList.add("is-revealed");
             } else if (entry.boundingClientRect.top > 0) {
-              // Menghilang bertahap saat tamu menggeser layar kembali ke atas
+              // Menghilang bertahap dengan halus saat tamu menggulir kembali ke atas
               entry.target.classList.remove("is-revealed");
             }
           });
         },
         {
-          root: null,
-          rootMargin: "0px 0px -45px 0px",
-          threshold: 0.08
+          threshold: 0.14,
+          rootMargin: "0px 0px -40px 0px"
         }
       );
 
-      revealElements.forEach((el) => {
-        weddingScrollObserver.observe(el);
-      });
+      revealEls.forEach((el) => scrollRevealObserver.observe(el));
     }
 
     window.refreshScrollReveal = function () {
-      document.querySelectorAll(".reveal-on-scroll").forEach((el) => {
-        el.classList.remove("is-revealed");
-      });
-      requestAnimationFrame(() => {
-        initScrollRevealAnimations();
-      });
+      document.querySelectorAll(".reveal-on-scroll").forEach((el) => el.classList.remove("is-revealed"));
+      initScrollReveal();
     };
 
-    // Inisialisasi Awal Saat Halaman Selesai Dimuat
-    window.addEventListener("DOMContentLoaded", () => {
-      initScrollRevealAnimations();
-      document.getElementById("demo-modal")?.classList.add("hidden");
-      document.getElementById("admin-auth-modal")?.classList.add("hidden");
-      switchScreen("gate-screen");
-
+    // =========================================================================
+    // 10. INISIALISASI AWAL SAAT HALAMAN DIMUAT
+    // =========================================================================
+    window.addEventListener("load", () => {
       applyCoupleProfileToUI();
-      populateCoupleFormInputs();
       renderWishes();
       renderGuestPanelList();
-      initCouple3DDice();
       checkUrlTokenOnLoad(true);
-      initCloudSync();
       syncWithGoogleSheets(false);
+      initCloudSync();
+      initCouple3DDice();
+      initScrollReveal();
     });
   </script>
-
-</body></html>
+</body>
+</html>
